@@ -1,0 +1,76 @@
+# ========== 任务1：演示算术、比较、逻辑、位运算符 ==========
+print("===== 1. 各类运算符演示 =====")
+a, b = 9, 4
+print("算术：")
+print(f"{a} + {b} = {a + b}")
+print(f"{a} - {b} = {a - b}")
+print(f"{a} * {b} = {a * b}")
+print(f"{a} / {b} = {a / b}")
+print(f"{a} // {b} = {a // b}")   # 整除
+print(f"{a} % {b} = {a % b}")     # 取余
+print(f"{a} ** {b} = {a ** b}")   # 幂
+
+print("\n比较：")
+print(f"{a} > {b}  : {a > b}")
+print(f"{a} == {b} : {a == b}")
+print(f"{a} != {b} : {a != b}")
+
+print("\n逻辑：")
+print(f"True and False : {True and False}")
+print(f"True or False  : {True or False}")
+print(f"not True       : {not True}")
+
+print("\n位运算：")
+print(f"{a} & {b}  : {a & b}")
+print(f"{a} | {b}  : {a | b}")
+print(f"{a} ^ {b}  : {a ^ b}")
+print(f"{a} >> 1   : {a >> 1}")
+print(f"{a} << 1   : {a << 1}")
+
+
+# ========== 任务2：输入两个数，计算和差积商、整除、余数、幂 ==========
+print("\n===== 2. 两数计算 =====")
+num1 = float(input("请输入第一个数："))
+num2 = float(input("请输入第二个数："))
+if num2 == 0:
+    print("注意：除数不能为 0，跳过除法相关计算")
+else:
+    print(f"和: {num1 + num2}")
+    print(f"差: {num1 - num2}")
+    print(f"积: {num1 * num2}")
+    print(f"商: {num1 / num2}")
+    print(f"整除: {num1 // num2}")
+    print(f"余数: {num1 % num2}")
+    print(f"幂: {num1 ** num2}")
+
+
+# ========== 任务3：运算符优先级、括号影响 ==========
+print("\n===== 3. 优先级与括号对比 =====")
+expr1 = 2 + 3 * 4
+expr2 = (2 + 3) * 4
+print(f"2 + 3 * 4  = {expr1} （先乘后加）")
+print(f"(2 + 3) * 4 = {expr2}（括号改变顺序）")
+
+
+# ========== 任务4：type、isinstance、类型转换、round ==========
+print("\n===== 4. 类型与转换函数 =====")
+x = 12
+y = 3.14
+s = "56"
+print(f"type(x) = {type(x)}")
+print(f"type(y) = {type(y)}")
+print(f"isinstance(x, int) = {isinstance(x, int)}")
+print(f"int(s) = {int(s)} , type: {type(int(s))}")
+print(f"float(s) = {float(s)} , type: {type(float(s))}")
+print(f"round(2.718, 2) = {round(2.718, 2)}")
+
+
+# ========== 任务5：条件表达式 value1 if condition else value2 ==========
+print("\n===== 5. 条件表达式 =====")
+m = 18
+res = "成年" if m >= 18 else "未成年"
+print(f"m = {m}，结果：{res}")
+
+n = 7
+max_val = n if n > 10 else 10
+print(f"n = {n}，max_val = {max_val}")
