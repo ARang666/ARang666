@@ -1,80 +1,62 @@
-from functools import reduce
+# 任务1：捕获除零、类型转换、文件不存在异常
+def task1():
+    try:
+        a = 1 / 0
+    except ZeroDivisionError:
+        print("捕获除零异常")
+    try:
+        int("abc")
+    except ValueError:
+        print("捕获类型转换异常")
+    try:
+        open("notexist.txt")
+    except FileNotFoundError:
+        print("捕获文件不存在异常")
 
-# 任务1：最大值、素数判断、阶乘、斐波那契
-def my_max(a, b):
-    return a if a > b else b
+# 任务2：else、finally、raise自定义异常
+def task2(num):
+    try:
+        if num < 0:
+            raise ValueError("自定义异常：数字不能为负数")
+        res = num + 10
+    except ValueError as e:
+        print("except：", e)
+    else:
+        print("else：无异常，结果=", res)
+    finally:
+        print("finally：始终执行")
 
-def is_prime(n):
-    if n < 2:
-        return False
-    for i in range(2, int(n ** 0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
+# 任务3：assert断言
+def task3(x):
+    assert x > 0, "断言失败：x必须大于0"
+    print("断言通过，x=", x)
 
-def factorial(n):
-    result = 1
-    for i in range(2, n + 1):
-        result *= i
-    return result
+# 任务4：pdb调试（带逻辑错误示例）
+def task4():
+    import pdb
+    pdb.set_trace()
+    lst = [1,2,3]
+    # 逻辑错误：索引越界
+    print(lst[5])
 
-def fibonacci(n):
-    seq = []
-    a, b = 0, 1
-    for _ in range(n):
-        seq.append(a)
-        a, b = b, a + b
-    return seq
-
-print("最大值:", my_max(10, 20))
-print("7 是素数吗:", is_prime(7), "| 9 是素数吗:", is_prime(9))
-print("5! =", factorial(5))
-print("斐波那契前6项:", fibonacci(6))
-
-# 任务2：默认参数、关键字参数、*args、**kwargs
-def show_info(name, age=18, *args, **kwargs):
-    print("姓名:", name, "年龄:", age)
-    print("可变位置参数 args:", args)
-    print("可变关键字参数 kwargs:", kwargs)
-
-show_info("张三", 20, 170, 88, city="北京", major="计算机")
-show_info("李四", city="上海")          # age 用默认值
-
-# 任务3：递归阶乘 / 汉诺塔
-def fact_rec(n):
-    if n == 0 or n == 1:      # 终止条件
-        return 1
-    return n * fact_rec(n - 1)
-
-def hanoi(n, src, mid, dst):
-    if n == 1:
-        print(f"盘子1: {src} -> {dst}")
-        return
-    hanoi(n - 1, src, dst, mid)
-    print(f"盘子{n}: {src} -> {dst}")
-    hanoi(n - 1, mid, src, dst)
-
-print("递归 5! =", fact_rec(5))
-print("汉诺塔(3层):")
-hanoi(3, "A", "B", "C")
-
-# 任务4：lambda + map / filter / reduce
-nums = [1, 2, 3, 4, 5, 6]
-print("map 平方:", list(map(lambda x: x ** 2, nums)))
-print("filter 偶数:", list(filter(lambda x: x % 2 == 0, nums)))
-print("reduce 求和:", reduce(lambda a, b: a + b, nums))
-
-# 任务5：简单装饰器，观察执行前后输出
-def log_decorator(func):
-    def wrapper(*args, **kwargs):
-        print("函数执行前：开始调用", func.__name__)
-        result = func(*args, **kwargs)
-        print("函数执行后：调用结束")
-        return result
-    return wrapper
-
-@log_decorator
-def add(a, b):
+# 任务5：unittest单元测试
+import unittest
+def add(a,b):
     return a + b
 
-print("装饰器结果:", add(3, 5))
+class TestAdd(unittest.TestCase):
+    def test1(self):
+        self.assertEqual(add(2,3),5)
+    def test2(self):
+        self.assertEqual(add(-1,1),0)
+    def test3(self):
+        self.assertEqual(add(0,0),0)
+
+if __name__ == "__main__":
+    task1()
+    task2(5)
+    # task2(-2)
+    # task3(5)
+    # task3(-1)
+    # task4()
+    unittest.main()
